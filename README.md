@@ -226,7 +226,12 @@ and both signing scripts rehash the frozen files afterwards and fail on any chan
 The production and rollback baseline is `2026-11-14-driver-3`. Its seven carried-over
 tools match `2026-09-21` byte for byte. Keep those frozen at their original source for
 the driver-only release. Pin both current driver entries to 0.34.1-bearly.4.
-Any additional refresh needs explicit review of the validator, exact release tags and platform coverage.
+The combined release changes only two more tools, uv 0.13.15 and bun 1.4.5.
+Its validator requires those exact upstream tags and preserves all platforms and alias names.
+Before extraction, each archive must match the GitHub release asset digest recorded in
+`baseline/uv-0.13.15-bun-1.4.5.sha256`.
+Stage the driver-only commit first and the combined commit second, both with `promote=false`.
+Keep rg, yt-dlp, ffmpeg and both legacy driver entries frozen in both releases.
 
 ## Code signing
 
@@ -282,9 +287,7 @@ any release call and `--manifest` on the generated manifest before creating the 
 fails when any carried-over file differs from the baseline under either of its names, when a
 baseline file is missing, when a frozen tool's manifest entry differs from the baseline in any
 field other than the release path of its URLs, or when the manifest holds any tool other than the
-baseline tools plus the two new driver entries. The baseline manifest's URLs use the
-`/releases/latest/download/` path; a staged manifest's URLs use its own
-`/releases/download/<release-tag>/` path, so it downloads its own bytes, which are the same bytes.
+baseline tools. Each release uses its own `/releases/download/<release-tag>/` URLs.
 No workflow input bypasses the guard.
 
 The `computer-use-driver` and `computer-use-driver-uia` entries are Bearly builds from `bearlyai/cua`, pinned to a reviewed `cua-driver-rs-v<version>-bearly.<revision>` tag. Current desktop apps prefer the new regular driver entry, `computer-use-driver`, and fall back to `cua-driver` when it is absent. `computer-use-driver-uia` is published, but no desktop reads it yet. The Windows Program Files helper pair is separate: the desktop app pins it at 0.28.0, and it does not read this feed.
@@ -339,7 +342,9 @@ startup manifest refresh, then start a Computer Use task. A running session can 
 the previous manifest and process. If the old process survives quit, record it and
 stop it before restarting. Desktop 5.2.3 through 5.2.11 still select the unchanged
 `cua-driver` 0.28.2. Windows installations with the Program Files helper continue to
-use their pinned 0.28.0.
+use their pinned 0.28.0. For the combined release, a successful manifest refresh
+also restores uv 0.12.17 and bun 1.4.2 on supported platforms, including older
+desktops. Desktop 5.2.3 through 5.2.8 can retain their cached manifest across restarts.
 
 To run the real reader functions from desktop 5.2.3 to 5.2.11 and current master over a staged
 manifest and the baseline:
@@ -381,7 +386,9 @@ Windows: `%APPDATA%\Bearly\managed-binaries\bin\cua-driver.exe`); and the runnin
 `Get-CimInstance Win32_Process -Filter "Name = 'cua-driver.exe'" | Select-Object ProcessId, ExecutablePath, CommandLine`).
 
 - [ ] The staged release's notes list every tool as unchanged from `2026-11-14-driver-3` except
-      `computer-use-driver` and `computer-use-driver-uia`.
+      `computer-use-driver` and `computer-use-driver-uia`, plus uv and bun in the combined release.
+- [ ] For the combined release, run a small Python package through uv and a task with bun on both Mac and Windows.
+- [ ] Verify the Mac signature and notarization, and check that existing Accessibility and Screen Recording grants still work without prompting.
 - [ ] `node check-desktop-manifest.cjs` and `node check-desktop-rollback.cjs` pass on the staged
       release's own `manifest.json`.
 - [ ] Existing tools on the new driver: on 5.2.12 with the staged driver installed (steps above),
