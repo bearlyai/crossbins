@@ -28,11 +28,12 @@ def stand_in(*parts):
 
 
 def stand_in_baselines():
-    baseline = copy.deepcopy(guard['load_baseline'](PRODUCTION))
-    for tool in baseline['tools']:
-        for asset in tool['assets']:
-            asset['sha256'] = hashlib.sha256(stand_in(tool['name'], asset['name'])).hexdigest()
-    return {PRODUCTION: baseline}
+    baselines = guard['baselines_for'](CONFIG)
+    for baseline in baselines.values():
+        for tool in baseline['tools']:
+            for asset in tool['assets']:
+                asset['sha256'] = hashlib.sha256(stand_in(tool['name'], asset['name'])).hexdigest()
+    return baselines
 
 
 def tool(config, name):
@@ -97,6 +98,8 @@ def offline_cases():
                 mutate(config, changed_lock, changed_output, changed_manifest)
                 expect_rejected(label, config, changed_lock, changed_output, changed_manifest, baselines, needle)
 
+        for name in ('rg', 'yt-dlp', 'ffmpeg'):
+            case(f'unfrozen {name}', lambda c, l, o, m: tool(c, name).pop('frozen_release'), 'must stay frozen')
         # Driver pins.
         case('changed legacy tag', lambda c, l, o, m: tool(c, 'cua-driver').update(release_tag='cua-driver-rs-v0.34.1'))
         case('legacy discovery pattern', lambda c, l, o, m: tool(c, 'cua-driver').update(release_tag_pattern='.*'))
@@ -144,26 +147,11 @@ def offline_cases():
             else:
                 raise AssertionError('Guard accepted an edited baseline file')
 
-    # A later release refreshes a tool by removing its freeze marker; the drivers stay checked.
-    config = copy.deepcopy(CONFIG)
-    tool(config, 'bun').pop('frozen_release')
-    with tempfile.TemporaryDirectory() as folder:
-        output = Path(folder)
-        lock, manifest, baselines = release(output, config)
-        assert entry(manifest['tools'], 'bun')['version'] == '99.0'
-        guard['validate'](config, lock, output, manifest, baselines)
-        print('PASS: accepted a refreshed bun once its freeze marker is removed')
-
-
 def network_cases():
     """Real signed files: the checked-in baseline is the release's own manifest, and a corrupted
     version-less file is caught while its versioned twin is intact."""
     source_output = ROOT / 'output'
     # Only the drivers are compared here, so this stages their files rather than every tool's.
-    config = copy.deepcopy(CONFIG)
-    for entry in config['tools']:
-        if entry['name'] not in guard['LEGACY_CHANNELS']:
-            entry.pop('frozen_release', None)
     frozen = [guard['stage'](CONFIG, name, source_output) for name in guard['LEGACY_CHANNELS']]
     print('PASS: checked-in baseline equals the published 2026-09-21 manifest; real driver files match it')
     changed = frozen[0]['assets'][0]['frozen_alias']
@@ -173,11 +161,11 @@ def network_cases():
             for asset in entry['assets']:
                 for filename in (asset['normalized'], asset['frozen_alias']):
                     (output / filename).symlink_to((source_output / filename).resolve())
-        guard['validate'](config, output=output)
+        guard['validate_outputs'](output, {t['name']: t for t in frozen})
         (output / changed).unlink()
         (output / changed).write_bytes(b'changed version-less signed asset')
         try:
-            guard['validate'](config, output=output)
+            guard['validate_outputs'](output, {t['name']: t for t in frozen})
         except ValueError as error:
             if changed not in str(error):
                 raise

@@ -1,4 +1,4 @@
-// What desktop readers do when the feed moves between the 2026-09-21 baseline and a staged release.
+// What desktop readers do when the feed moves between the 2026-11-14-driver-3 baseline and a staged release.
 // Runs the real manifest, version and install-check functions from each desktop revision against
 // a temporary user data folder, for Mac, Windows and Linux on x64 and arm64.
 const assert = require('node:assert/strict')
@@ -11,7 +11,7 @@ const [stagedFile, desktopRepo, dependencyDirectory] = process.argv.slice(2)
 if (!dependencyDirectory) throw new Error('Usage: node check-desktop-rollback.cjs manifest.json desktop-repo electron-dependency-directory')
 const { transformSync } = require(require.resolve('esbuild', { paths: [dependencyDirectory] }))
 const staged = JSON.parse(fs.readFileSync(stagedFile, 'utf8'))
-const baseline = JSON.parse(fs.readFileSync(path.join(__dirname, 'baseline', '2026-09-21.manifest.json'), 'utf8'))
+const baseline = JSON.parse(fs.readFileSync(path.join(__dirname, 'baseline', '2026-11-14-driver-3.manifest.json'), 'utf8'))
 const OLD = [
     ['5.2.3', 'ab0e78c59fc0a066e357a1cbda1efda810c2e165'],
     ['5.2.3', '99b019cd435b2b91e5b147f10fe3c3eb7adda9c8'],
@@ -74,7 +74,7 @@ const platforms = ['darwin', 'win32', 'linux'].flatMap((platform) => ['x64', 'ar
 const masterSha = git('rev-parse', 'origin/master').trim()
 const masterVersion = JSON.parse(git('show', `${masterSha}:projects/electron/package.json`)).version
 assert.match(git('show', `${masterSha}:projects/electron/src/modules/binaries.ts`), /preferredManifestEntry: "computer-use-driver"/)
-const legacyDriver = baseline.tools.find((tool) => tool.name === 'cua-driver')
+const priorDriver = baseline.tools.find((tool) => tool.name === 'computer-use-driver')
 
 for (const [platform, arch] of platforms) {
     const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'crossbins-rollback-'))
@@ -85,9 +85,9 @@ for (const [platform, arch] of platforms) {
         api.loadCachedManifestFromDisk()
         const names = install(api, staged)
         assert.equal(entryOf(staged, api.findAsset(staged, 'cua-driver')), 'computer-use-driver')
-        assert.equal(api.getToolVersion(staged, 'cua-driver'), '0.34.1-bearly.3')
+        assert.equal(api.getToolVersion(staged, 'cua-driver'), '0.34.1-bearly.4')
         for (const name of names) assert.ok(api.resolve(name), `${name} installed`)
-        // Latest moves back to 2026-09-21 while the app runs: nothing re-reads the manifest.
+        // Latest moves back to 2026-11-14-driver-3 while the app runs: nothing re-reads the manifest.
         feed(api, baseline)
         assert.ok(api.resolve('cua-driver'), 'a running app keeps the staged driver')
         assert.equal(api.needsUpgrade('cua-driver'), false)
@@ -96,11 +96,11 @@ for (const [platform, arch] of platforms) {
         assert.equal(api.needsUpgrade('cua-driver'), true, 'staged driver is stale against the baseline')
         assert.equal(api.resolve('cua-driver'), null, 'the next computer-use start reinstalls the driver')
         const asset = api.findAsset(baseline, 'cua-driver')
-        assert.equal(entryOf(baseline, asset), 'cua-driver')
-        assert.equal(api.getToolVersion(baseline, 'cua-driver'), '0.28.2')
-        assert.ok(legacyDriver.assets.includes(asset))
+        assert.equal(entryOf(baseline, asset), 'computer-use-driver')
+        assert.equal(api.getToolVersion(baseline, 'cua-driver'), '0.34.1-bearly.3')
+        assert.ok(priorDriver.assets.includes(asset))
         for (const name of names.filter((name) => name !== 'cua-driver')) assert.equal(api.needsUpgrade(name), false, `${name} unchanged by rollback`)
-        console.log(`PASS ${masterVersion} ${platform}/${arch}: keeps 0.34.1-bearly.3 until restart; after a refresh it reports the driver stale and selects cua-driver 0.28.2 (${asset.name}); ${names.length - 1} other tools stay current`)
+        console.log(`PASS ${masterVersion} ${platform}/${arch}: keeps 0.34.1-bearly.4 until restart; after a refresh it reports the driver stale and selects computer-use-driver 0.34.1-bearly.3 (${asset.name}); ${names.length - 1} other tools stay current`)
     } finally {
         fs.rmSync(userData, { recursive: true, force: true })
     }

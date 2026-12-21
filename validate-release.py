@@ -18,10 +18,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 CROSSBINS = 'https://github.com/bearlyai/crossbins'
 # The release desktops read today, and the rollback target. A release may contain exactly
-# its tools plus the new driver entries.
-PRODUCTION_BASELINE = '2026-09-21'
+# its tools in the same order.
+PRODUCTION_BASELINE = '2026-11-14-driver-3'
+FROZEN_SOURCE = '2026-09-21'
 # Accepting a release as a frozen source is a reviewed change: pin its manifest file here.
 BASELINE_SHA256 = {
+    PRODUCTION_BASELINE: 'b6677082c1c18234ba48201cedd45afce583e01bb89685c4eac36ba9858feb8c',
     '2026-09-21': '7f01948cb77b36bfce9a6da3a284f53aeca9eead065b1153ff82df69b9adb3de',
 }
 # Desktop 5.2.3 to 5.2.11 read only these entries, so they stay on the production baseline.
@@ -30,8 +32,8 @@ LEGACY_CHANNELS = {
     'cua-driver-uia': ('trycua/cua', 'cua-driver-rs-v0.28.2'),
 }
 NEW_CHANNELS = {
-    'computer-use-driver': ('bearlyai/cua', 'cua-driver-rs-v0.34.1-bearly.3'),
-    'computer-use-driver-uia': ('bearlyai/cua', 'cua-driver-rs-v0.34.1-bearly.3'),
+    'computer-use-driver': ('bearlyai/cua', 'cua-driver-rs-v0.34.1-bearly.4'),
+    'computer-use-driver-uia': ('bearlyai/cua', 'cua-driver-rs-v0.34.1-bearly.4'),
 }
 
 
@@ -101,7 +103,7 @@ def frozen_entries(config, baselines):
 
 
 def allowed_tools(baselines):
-    return [tool['name'] for tool in baselines[PRODUCTION_BASELINE]['tools']] + list(NEW_CHANNELS)
+    return [tool['name'] for tool in baselines[PRODUCTION_BASELINE]['tools']]
 
 
 def validate_config(config, baselines):
@@ -115,9 +117,12 @@ def validate_config(config, baselines):
             raise ValueError(f'{name} must remain pinned to {repo}@{tag}')
         if tool.get('release_tag_pattern') or tool.get('include_prereleases'):
             raise ValueError(f'{name} cannot use automatic release discovery')
-    for name in LEGACY_CHANNELS:
-        if tools[name].get('frozen_release') != PRODUCTION_BASELINE:
-            raise ValueError(f'{name} must stay frozen to {PRODUCTION_BASELINE}')
+    for name, tool in tools.items():
+        if name in NEW_CHANNELS:
+            if 'frozen_release' in tool:
+                raise ValueError(f'{name} must use the pinned build')
+        elif tool.get('frozen_release') != FROZEN_SOURCE:
+            raise ValueError(f'{name} must stay frozen to {FROZEN_SOURCE}')
 
 
 def validate_lock(config, lock, frozen):
