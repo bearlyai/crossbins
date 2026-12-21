@@ -1,5 +1,5 @@
 {
-  "release_tag": "2026-11-14-driver-3",
+  "release_tag": "2026-12-21-driver-4-a",
   "tools": [
     {
       "name": "rg",
@@ -675,85 +675,85 @@
     },
     {
       "name": "computer-use-driver",
-      "version": "0.34.1-bearly.3",
-      "tag": "cua-driver-rs-v0.34.1-bearly.3",
+      "version": "0.34.1-bearly.4",
+      "tag": "cua-driver-rs-v0.34.1-bearly.4",
       "assets": [
         {
-          "upstream": "cua-driver-rs-0.34.1-bearly.3-darwin-universal.tar.gz",
-          "download_url": "https://github.com/bearlyai/cua/releases/download/cua-driver-rs-v0.34.1-bearly.3/cua-driver-rs-0.34.1-bearly.3-darwin-universal.tar.gz",
-          "normalized": "computer-use-driver-0.34.1-bearly.3-darwin-universal.tar.gz",
+          "upstream": "cua-driver-rs-0.34.1-bearly.4-darwin-universal.tar.gz",
+          "download_url": "https://github.com/bearlyai/cua/releases/download/cua-driver-rs-v0.34.1-bearly.4/cua-driver-rs-0.34.1-bearly.4-darwin-universal.tar.gz",
+          "normalized": "computer-use-driver-0.34.1-bearly.4-darwin-universal.tar.gz",
           "os": "darwin",
           "arch": "universal",
           "variant": "",
-          "source_sha256": "c942e1b172ecaf6dc5b02b95013217fb36477c93a726a35df19cbb03157a7db0",
-          "sha256": "f9765be843391e78efa9754eda1cdf74ebdce465b4d4605d6cebf3558560715d"
+          "source_sha256": "c3a52bdc71470dc825ab29e7d04c63e3599bd356fd0b06b8b95d5f0c45d9090e",
+          "sha256": "ca0aacaab4344420de0d0aa0cdb11a7f0ca7715f89b1a9a2634d6457d3570ff1"
         },
         {
-          "upstream": "cua-driver-rs-0.34.1-bearly.3-linux-x86_64-binary.tar.gz",
-          "download_url": "https://github.com/bearlyai/cua/releases/download/cua-driver-rs-v0.34.1-bearly.3/cua-driver-rs-0.34.1-bearly.3-linux-x86_64-binary.tar.gz",
-          "normalized": "computer-use-driver-0.34.1-bearly.3-linux-x86_64",
+          "upstream": "cua-driver-rs-0.34.1-bearly.4-linux-x86_64-binary.tar.gz",
+          "download_url": "https://github.com/bearlyai/cua/releases/download/cua-driver-rs-v0.34.1-bearly.4/cua-driver-rs-0.34.1-bearly.4-linux-x86_64-binary.tar.gz",
+          "normalized": "computer-use-driver-0.34.1-bearly.4-linux-x86_64",
           "os": "linux",
           "arch": "x86_64",
           "variant": "",
-          "source_sha256": "d60ca3b3afc9b06496d215a6015bb7e267aaf8c393212e3933caf58c1825436a",
-          "sha256": "ddcccd7ea1df98667202a8917f65848a7d347b22c6336511f1e0044b8a3c17a5"
+          "source_sha256": "a03bc07648c6b5347794bcb5c8e372883db81aa9ee6f5fee581b09a27b4e4d54",
+          "sha256": "5e696e087e2eaced50a4b03a9e5d9d1e3cacbb044e8df96cf469950e93e6c8c6"
         },
         {
-          "upstream": "cua-driver-rs-0.34.1-bearly.3-linux-arm64-binary.tar.gz",
-          "download_url": "https://github.com/bearlyai/cua/releases/download/cua-driver-rs-v0.34.1-bearly.3/cua-driver-rs-0.34.1-bearly.3-linux-arm64-binary.tar.gz",
-          "normalized": "computer-use-driver-0.34.1-bearly.3-linux-aarch64",
+          "upstream": "cua-driver-rs-0.34.1-bearly.4-linux-arm64-binary.tar.gz",
+          "download_url": "https://github.com/bearlyai/cua/releases/download/cua-driver-rs-v0.34.1-bearly.4/cua-driver-rs-0.34.1-bearly.4-linux-arm64-binary.tar.gz",
+          "normalized": "computer-use-driver-0.34.1-bearly.4-linux-aarch64",
           "os": "linux",
           "arch": "aarch64",
           "variant": "",
-          "source_sha256": "571ab2b6c77f496cd03335158cf6ac8dfee909d345d366d642980b48a80ebc48",
-          "sha256": "8f37981414fd522677904cffcec04f82fd575f485426af66a212ca4698eabb06"
+          "source_sha256": "4c2d6d4393de2041a837483cdabda42358e07b3726c8981a579ea5d8d09b82ae",
+          "sha256": "a8018571f84a32a6c0f1fe94f40fe241892b0496d3a408651387df9923d008f2"
         },
         {
-          "upstream": "cua-driver-rs-0.34.1-bearly.3-windows-x86_64.zip",
-          "download_url": "https://github.com/bearlyai/cua/releases/download/cua-driver-rs-v0.34.1-bearly.3/cua-driver-rs-0.34.1-bearly.3-windows-x86_64.zip",
-          "normalized": "computer-use-driver-0.34.1-bearly.3-windows-x86_64.exe",
+          "upstream": "cua-driver-rs-0.34.1-bearly.4-windows-x86_64.zip",
+          "download_url": "https://github.com/bearlyai/cua/releases/download/cua-driver-rs-v0.34.1-bearly.4/cua-driver-rs-0.34.1-bearly.4-windows-x86_64.zip",
+          "normalized": "computer-use-driver-0.34.1-bearly.4-windows-x86_64.exe",
           "os": "windows",
           "arch": "x86_64",
           "variant": "",
-          "source_sha256": "361ba675b16d8f589cc59134367ba84f66ed3c559a583775c8989205777da4ba",
-          "sha256": "3f06b9e6d5afb7fdf02608d44aea6eeb2f5ca2be51d48a65a43d9eea52baf468"
+          "source_sha256": "36d909fc3d87c95c122bb4794f556bbc52f62d273a9463efcc1edb4eb02d1e6f",
+          "sha256": "17e085dfd0ea8d5f5f44c1cdcb65836eec1cb1650fc009ee693b5fc21c29e44d"
         },
         {
-          "upstream": "cua-driver-rs-0.34.1-bearly.3-windows-arm64.zip",
-          "download_url": "https://github.com/bearlyai/cua/releases/download/cua-driver-rs-v0.34.1-bearly.3/cua-driver-rs-0.34.1-bearly.3-windows-arm64.zip",
-          "normalized": "computer-use-driver-0.34.1-bearly.3-windows-aarch64.exe",
+          "upstream": "cua-driver-rs-0.34.1-bearly.4-windows-arm64.zip",
+          "download_url": "https://github.com/bearlyai/cua/releases/download/cua-driver-rs-v0.34.1-bearly.4/cua-driver-rs-0.34.1-bearly.4-windows-arm64.zip",
+          "normalized": "computer-use-driver-0.34.1-bearly.4-windows-aarch64.exe",
           "os": "windows",
           "arch": "aarch64",
           "variant": "",
-          "source_sha256": "3bf6c8060a9eba792d998707941cdfe5d01a6afc784b7773692a514288773afc",
-          "sha256": "60101bf12965d07c3d11a7443cb1af9f02db8cb67eb879c7b440397a842621a7"
+          "source_sha256": "a88f0b41669a496ede75d9b349789025602952554eeb44958d243afb44e1e80b",
+          "sha256": "b62920726fd94450c56d15a398956cb642c48aa3da9e2cb967512fc14e596727"
         }
       ]
     },
     {
       "name": "computer-use-driver-uia",
-      "version": "0.34.1-bearly.3",
-      "tag": "cua-driver-rs-v0.34.1-bearly.3",
+      "version": "0.34.1-bearly.4",
+      "tag": "cua-driver-rs-v0.34.1-bearly.4",
       "assets": [
         {
-          "upstream": "cua-driver-rs-0.34.1-bearly.3-windows-x86_64.zip",
-          "download_url": "https://github.com/bearlyai/cua/releases/download/cua-driver-rs-v0.34.1-bearly.3/cua-driver-rs-0.34.1-bearly.3-windows-x86_64.zip",
-          "normalized": "computer-use-driver-uia-0.34.1-bearly.3-windows-x86_64.exe",
+          "upstream": "cua-driver-rs-0.34.1-bearly.4-windows-x86_64.zip",
+          "download_url": "https://github.com/bearlyai/cua/releases/download/cua-driver-rs-v0.34.1-bearly.4/cua-driver-rs-0.34.1-bearly.4-windows-x86_64.zip",
+          "normalized": "computer-use-driver-uia-0.34.1-bearly.4-windows-x86_64.exe",
           "os": "windows",
           "arch": "x86_64",
           "variant": "",
-          "source_sha256": "361ba675b16d8f589cc59134367ba84f66ed3c559a583775c8989205777da4ba",
-          "sha256": "ec0851a8e5032ee65e6c6e5a3c1e44c1cbd7117197b5826263f590d9e9eb83dd"
+          "source_sha256": "36d909fc3d87c95c122bb4794f556bbc52f62d273a9463efcc1edb4eb02d1e6f",
+          "sha256": "ee4b330af71bd47a2e3c277392331576d0073ffdfeb56afc72a81946fc59cc1e"
         },
         {
-          "upstream": "cua-driver-rs-0.34.1-bearly.3-windows-arm64.zip",
-          "download_url": "https://github.com/bearlyai/cua/releases/download/cua-driver-rs-v0.34.1-bearly.3/cua-driver-rs-0.34.1-bearly.3-windows-arm64.zip",
-          "normalized": "computer-use-driver-uia-0.34.1-bearly.3-windows-aarch64.exe",
+          "upstream": "cua-driver-rs-0.34.1-bearly.4-windows-arm64.zip",
+          "download_url": "https://github.com/bearlyai/cua/releases/download/cua-driver-rs-v0.34.1-bearly.4/cua-driver-rs-0.34.1-bearly.4-windows-arm64.zip",
+          "normalized": "computer-use-driver-uia-0.34.1-bearly.4-windows-aarch64.exe",
           "os": "windows",
           "arch": "aarch64",
           "variant": "",
-          "source_sha256": "3bf6c8060a9eba792d998707941cdfe5d01a6afc784b7773692a514288773afc",
-          "sha256": "209e71e247743c72185a415943af8f113afb02ea1911fc1b045c6da2229d0648"
+          "source_sha256": "a88f0b41669a496ede75d9b349789025602952554eeb44958d243afb44e1e80b",
+          "sha256": "26441b09f4416859b58ba4ac4b0a6d9f2e2cc4d230eab37ebff1f7775f8abd75"
         }
       ]
     }
