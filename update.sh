@@ -181,7 +181,9 @@ for (( i=0; i<num_tools; i++ )); do
 
   locked_assets="[]"
   checksum_file=""
-  if [[ -n "$checksum_asset" ]]; then
+  if [[ "$name" == "uv" || "$name" == "bun" ]]; then
+    checksum_file="$SCRIPT_DIR/baseline/uv-0.13.15-bun-1.4.5.sha256"
+  elif [[ -n "$checksum_asset" ]]; then
     checksum_url=$(echo "$release" | jq -r \
       --arg name "$checksum_asset" '.assets[] | select(.name == $name) | .browser_download_url')
     if [[ -z "$checksum_url" ]]; then

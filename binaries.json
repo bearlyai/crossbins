@@ -25,7 +25,7 @@
       "name": "bun",
       "repo": "oven-sh/bun",
       "binary_name": "bun",
-      "frozen_release": "2026-09-21",
+      "release_tag": "bun-v1.4.5",
       "asset_prefix": "bun-",
       "triple_map": {
         "darwin-aarch64":      { "os": "darwin",  "arch": "aarch64" },
@@ -41,7 +41,7 @@
       "name": "uv",
       "repo": "astral-sh/uv",
       "binary_name": "uv",
-      "frozen_release": "2026-09-21",
+      "release_tag": "0.13.15",
       "asset_prefix": "uv-",
       "triple_map": {
         "x86_64-apple-darwin":              { "os": "darwin",  "arch": "x86_64" },
@@ -162,7 +162,7 @@
           "arch": "aarch64"
         }
       ],
-      "release_tag": "cua-driver-rs-v0.34.1-bearly.3"
+      "release_tag": "cua-driver-rs-v0.34.1-bearly.4"
     },
     {
       "name": "computer-use-driver-uia",
@@ -184,7 +184,7 @@
           "arch": "aarch64"
         }
       ],
-      "release_tag": "cua-driver-rs-v0.34.1-bearly.3"
+      "release_tag": "cua-driver-rs-v0.34.1-bearly.4"
     }
   ]
 }

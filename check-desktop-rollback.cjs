@@ -1,4 +1,4 @@
-// What desktop readers do when the feed moves between the 2026-09-21 baseline and a staged release.
+// What desktop readers do when the feed moves between the 2026-11-14-driver-3 baseline and a staged release.
 // Runs the real manifest, version and install-check functions from each desktop revision against
 // a temporary user data folder, for Mac, Windows and Linux on x64 and arm64.
 const assert = require('node:assert/strict')
@@ -11,7 +11,7 @@ const [stagedFile, desktopRepo, dependencyDirectory] = process.argv.slice(2)
 if (!dependencyDirectory) throw new Error('Usage: node check-desktop-rollback.cjs manifest.json desktop-repo electron-dependency-directory')
 const { transformSync } = require(require.resolve('esbuild', { paths: [dependencyDirectory] }))
 const staged = JSON.parse(fs.readFileSync(stagedFile, 'utf8'))
-const baseline = JSON.parse(fs.readFileSync(path.join(__dirname, 'baseline', '2026-09-21.manifest.json'), 'utf8'))
+const baseline = JSON.parse(fs.readFileSync(path.join(__dirname, 'baseline', '2026-11-14-driver-3.manifest.json'), 'utf8'))
 const OLD = [
     ['5.2.3', 'ab0e78c59fc0a066e357a1cbda1efda810c2e165'],
     ['5.2.3', '99b019cd435b2b91e5b147f10fe3c3eb7adda9c8'],
@@ -74,7 +74,11 @@ const platforms = ['darwin', 'win32', 'linux'].flatMap((platform) => ['x64', 'ar
 const masterSha = git('rev-parse', 'origin/master').trim()
 const masterVersion = JSON.parse(git('show', `${masterSha}:projects/electron/package.json`)).version
 assert.match(git('show', `${masterSha}:projects/electron/src/modules/binaries.ts`), /preferredManifestEntry: "computer-use-driver"/)
-const legacyDriver = baseline.tools.find((tool) => tool.name === 'cua-driver')
+const updated = new Map([['uv', '0.13.15'], ['bun', '1.4.5']])
+for (const [name, version] of updated) {
+    assert.equal(staged.tools.find(t => t.name === name)?.version, version)
+}
+const priorDriver = baseline.tools.find((tool) => tool.name === 'computer-use-driver')
 
 for (const [platform, arch] of platforms) {
     const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'crossbins-rollback-'))
@@ -85,9 +89,9 @@ for (const [platform, arch] of platforms) {
         api.loadCachedManifestFromDisk()
         const names = install(api, staged)
         assert.equal(entryOf(staged, api.findAsset(staged, 'cua-driver')), 'computer-use-driver')
-        assert.equal(api.getToolVersion(staged, 'cua-driver'), '0.34.1-bearly.3')
+        assert.equal(api.getToolVersion(staged, 'cua-driver'), '0.34.1-bearly.4')
         for (const name of names) assert.ok(api.resolve(name), `${name} installed`)
-        // Latest moves back to 2026-09-21 while the app runs: nothing re-reads the manifest.
+        // Latest moves back to 2026-11-14-driver-3 while the app runs: nothing re-reads the manifest.
         feed(api, baseline)
         assert.ok(api.resolve('cua-driver'), 'a running app keeps the staged driver')
         assert.equal(api.needsUpgrade('cua-driver'), false)
@@ -96,11 +100,11 @@ for (const [platform, arch] of platforms) {
         assert.equal(api.needsUpgrade('cua-driver'), true, 'staged driver is stale against the baseline')
         assert.equal(api.resolve('cua-driver'), null, 'the next computer-use start reinstalls the driver')
         const asset = api.findAsset(baseline, 'cua-driver')
-        assert.equal(entryOf(baseline, asset), 'cua-driver')
-        assert.equal(api.getToolVersion(baseline, 'cua-driver'), '0.28.2')
-        assert.ok(legacyDriver.assets.includes(asset))
-        for (const name of names.filter((name) => name !== 'cua-driver')) assert.equal(api.needsUpgrade(name), false, `${name} unchanged by rollback`)
-        console.log(`PASS ${masterVersion} ${platform}/${arch}: keeps 0.34.1-bearly.3 until restart; after a refresh it reports the driver stale and selects cua-driver 0.28.2 (${asset.name}); ${names.length - 1} other tools stay current`)
+        assert.equal(entryOf(baseline, asset), 'computer-use-driver')
+        assert.equal(api.getToolVersion(baseline, 'cua-driver'), '0.34.1-bearly.3')
+        assert.ok(priorDriver.assets.includes(asset))
+        for (const name of names.filter((name) => name !== 'cua-driver')) assert.equal(api.needsUpgrade(name), updated.has(name), `${name} rollback`)
+        console.log(`PASS ${masterVersion} ${platform}/${arch}: keeps 0.34.1-bearly.4 until restart; after a refresh it reports the driver stale and selects computer-use-driver 0.34.1-bearly.3 (${asset.name}); uv and bun revert where supported`)
     } finally {
         fs.rmSync(userData, { recursive: true, force: true })
     }
@@ -119,7 +123,13 @@ for (const [label, sha] of [...OLD, [masterVersion, masterSha]]) {
             feed(api, staged)
             api.loadCachedManifestFromDisk()
             const stale = names.filter((name) => api.needsUpgrade(name) || !api.resolve(name))
-            const unchanged = names.filter((name) => name !== 'cua-driver' || label !== masterVersion)
+            const changed = names.filter(name => updated.has(name) || (name === 'cua-driver' && label === masterVersion))
+            assert.deepEqual(stale, changed)
+            for (const name of changed) {
+                assert.ok(api.findAsset(staged, name), `${label} missing staged ${name}`)
+                assert.equal(api.getToolVersion(staged, name), updated.get(name) ?? '0.34.1-bearly.4')
+            }
+            const unchanged = names.filter(name => !changed.includes(name))
             for (const name of unchanged) {
                 assert.ok(!stale.includes(name), `${label} ${name} must not be stale`)
                 const before = api.findAsset(baseline, name)
@@ -127,12 +137,15 @@ for (const [label, sha] of [...OLD, [masterVersion, masterSha]]) {
                 assert.equal(after.sha256, before.sha256, `${label} ${name} bytes`)
                 assert.equal(path.basename(after.url), path.basename(before.url), `${label} ${name} file name`)
             }
-            if (label === masterVersion) assert.deepEqual(stale, ['cua-driver'])
-            else assert.deepEqual(stale, [])
+            // Reinstall from the staged manifest, then reload the rollback manifest.
+            assert.deepEqual(install(api, staged), names)
+            feed(api, baseline)
+            api.loadCachedManifestFromDisk()
+            assert.deepEqual(names.filter(name => api.needsUpgrade(name) || !api.resolve(name)), changed)
         } finally {
             fs.rmSync(userData, { recursive: true, force: true })
         }
     }
-    const expectation = label === masterVersion ? 'only cua-driver moves to the new entry' : 'nothing stale, same bytes and file names'
+    const expectation = label === masterVersion ? 'driver, uv and bun change where supported' : 'only uv and bun change where supported'
     console.log(`PASS ${label} ${sha.slice(0, 10)}: baseline to staged on all 6 platform/architecture pairs, ${expectation}`)
 }

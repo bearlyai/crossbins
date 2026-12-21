@@ -205,7 +205,7 @@ Two config modes in `binaries.json`:
 Any tool may also set:
 - `frozen_release` — copy this tool byte for byte from that crossbins release instead of building it (see below)
 
-A release may contain only the tools of the production baseline plus the two new driver entries;
+A release may contain only the tools of the production baseline;
 adding a tool also means adding it to `validate-release.py`.
 
 ### Updating versions
@@ -223,20 +223,15 @@ and derives the lock entry from the baseline alone. It also checks that the chec
 still byte for byte the release's published manifest. Signing and rewrapping skip every frozen file,
 and both signing scripts rehash the frozen files afterwards and fail on any change.
 
-The first release with the new driver freezes every tool to `2026-09-21`, the release desktops
-read today: rg, bun, uv, yt-dlp, ffmpeg, `cua-driver` and `cua-driver-uia` keep their versions,
-file names and signed bytes. Only `computer-use-driver` and `computer-use-driver-uia` are new.
-
-To refresh ordinary tools later, make it its own reviewed release that keeps the accepted driver:
-
-1. Remove `frozen_release` from each tool to refresh in `binaries.json`.
-2. Freeze `computer-use-driver` and `computer-use-driver-uia` to the accepted driver release: set
-   their `frozen_release` to its tag, check in its `manifest.json` as
-   `baseline/<tag>.manifest.json`, and add that file's SHA-256 to `BASELINE_SHA256`.
-3. Run `./update.sh` with a new `RELEASE_TAG`.
-
-`cua-driver` and `cua-driver-uia` always stay frozen to `2026-09-21`; the validator refuses
-anything else.
+The production and rollback baseline is `2026-11-14-driver-3`. Its seven carried-over
+tools match `2026-09-21` byte for byte. Keep those frozen at their original source for
+the driver-only release. Pin both current driver entries to 0.34.1-bearly.4.
+The combined release changes only two more tools, uv 0.13.15 and bun 1.4.5.
+Its validator requires those exact upstream tags and preserves all platforms and alias names.
+Before extraction, each archive must match the GitHub release asset digest recorded in
+`baseline/uv-0.13.15-bun-1.4.5.sha256`.
+Stage the driver-only commit first and the combined commit second, both with `promote=false`.
+Keep rg, yt-dlp, ffmpeg and both legacy driver entries frozen in both releases.
 
 ## Code signing
 
@@ -292,9 +287,7 @@ any release call and `--manifest` on the generated manifest before creating the 
 fails when any carried-over file differs from the baseline under either of its names, when a
 baseline file is missing, when a frozen tool's manifest entry differs from the baseline in any
 field other than the release path of its URLs, or when the manifest holds any tool other than the
-baseline tools plus the two new driver entries. The baseline manifest's URLs use the
-`/releases/latest/download/` path; a staged manifest's URLs use its own
-`/releases/download/<release-tag>/` path, so it downloads its own bytes, which are the same bytes.
+baseline tools. Each release uses its own `/releases/download/<release-tag>/` URLs.
 No workflow input bypasses the guard.
 
 The `computer-use-driver` and `computer-use-driver-uia` entries are Bearly builds from `bearlyai/cua`, pinned to a reviewed `cua-driver-rs-v<version>-bearly.<revision>` tag. Current desktop apps prefer the new regular driver entry, `computer-use-driver`, and fall back to `cua-driver` when it is absent. `computer-use-driver-uia` is published, but no desktop reads it yet. The Windows Program Files helper pair is separate: the desktop app pins it at 0.28.0, and it does not read this feed.
@@ -318,53 +311,40 @@ computer-use tools keep running on whatever driver is installed until the app re
 **Feed rollback.** Point `latest` back at the production baseline:
 
 ```sh
-gh release edit 2026-09-21 --repo bearlyai/crossbins --latest
+gh release edit 2026-11-14-driver-3 --repo bearlyai/crossbins --latest
 ```
 
 Then check that `latest` serves the baseline manifest unchanged:
 
 ```sh
 gh release view --repo bearlyai/crossbins --json tagName -q .tagName
-# 2026-09-21
+# 2026-11-14-driver-3
 curl -fsSL https://github.com/bearlyai/crossbins/releases/latest/download/manifest.json | jq -r .release_tag
-# 2026-09-21
+# 2026-11-14-driver-3
 curl -fsSL https://github.com/bearlyai/crossbins/releases/latest/download/manifest.json | shasum -a 256
-# 7f01948cb77b36bfce9a6da3a284f53aeca9eead065b1153ff82df69b9adb3de, the hash of baseline/2026-09-21.manifest.json
+# b6677082c1c18234ba48201cedd45afce583e01bb89685c4eac36ba9858feb8c, the hash of baseline/2026-11-14-driver-3.manifest.json
 ```
 
 The manifest hash covers every tool's version, file names and per-platform SHA-256. To also rehash
 every version-less file `latest` serves (about 2.6 GB):
 
 ```sh
-jq -r '.tools[].assets[] | "\(.sha256) \(.url | split("/") | last)"' baseline/2026-09-21.manifest.json |
+jq -r '.tools[].assets[] | "\(.sha256) \(.url | split("/") | last)"' baseline/2026-11-14-driver-3.manifest.json |
   while read -r sha name; do
     actual=$(curl -fsSL "https://github.com/bearlyai/crossbins/releases/latest/download/$name" | shasum -a 256 | cut -d' ' -f1)
     [ "$actual" = "$sha" ] || echo "MISMATCH $name"
   done
 ```
 
-What the feed rollback restores, and when (line numbers are desktop `projects/electron/src/modules/binaries.ts`
-and `computerUse.ts` at master `d26987c9`):
-
-- **At once:** fresh installs, and every desktop that loads the feed's manifest from then on, get
-  the `2026-09-21` manifest: `cua-driver` 0.28.2 and the same ordinary tools as before.
-- **Desktop 5.2.12 that installed the new driver: only after an app restart.** The desktop reads
-  the feed at startup (`binaries.ts` 1153), and otherwise only when an installed file fails its
-  hash check or a tool has no file for the platform (953, 968). Until then it keeps the manifest it
-  has in memory (346) and keeps any installed driver whose version matches it (883, 946). That
-  manifest points the driver download at the staged release's own URLs, which keep working. After a
-  restart with network, the startup refresh loads the `2026-09-21` manifest, the installed
-  0.34.1-bearly.3 no longer matches (634), and the next computer-use start installs `cua-driver`
-  0.28.2 (1021–1022). The driver process is started once per app session and reused
-  (`computerUse.ts` 348, 376); quitting the app stops it (`computerUse.ts` 810, `main.ts` 123).
-  If a driver process from before the restart is still running, stop it. **A user on a broken
-  driver must restart the app.**
-- **Desktop 5.2.3 to 5.2.11: nothing to recover.** They read only `cua-driver`, `cua-driver-uia`
-  and the ordinary tools, which this release carries with the same versions, hashes and file names
-  as `2026-09-21`, so moving `latest` either way changes nothing they install. (5.2.3 to 5.2.8
-  never re-read a cached manifest at startup; this release does not need them to.)
-- **Not affected:** the Windows Program Files helper pair stays at 0.28.0. The desktop pins it, and
-  when it is installed the desktop uses it instead of the managed driver (`computerUse.ts` 396).
+The rollback restores `computer-use-driver` 0.34.1-bearly.3 for desktop 5.2.12 and
+later. **A user on a broken driver must restart the app** with network access for the
+startup manifest refresh, then start a Computer Use task. A running session can keep
+the previous manifest and process. If the old process survives quit, record it and
+stop it before restarting. Desktop 5.2.3 through 5.2.11 still select the unchanged
+`cua-driver` 0.28.2. Windows installations with the Program Files helper continue to
+use their pinned 0.28.0. For the combined release, a successful manifest refresh
+also restores uv 0.12.17 and bun 1.4.2 on supported platforms, including older
+desktops. Desktop 5.2.3 through 5.2.8 can retain their cached manifest across restarts.
 
 To run the real reader functions from desktop 5.2.3 to 5.2.11 and current master over a staged
 manifest and the baseline:
@@ -373,11 +353,8 @@ manifest and the baseline:
 node check-desktop-rollback.cjs output/manifest.json /path/to/bearly /path/to/bearly/projects/electron
 ```
 
-On master it installs the staged driver, moves the feed back, and checks that the running reader
-still reports it current; after loading the baseline manifest it reports the driver stale and
-selects `cua-driver` 0.28.2, with every other tool still current. For each older reader, going
-from the baseline to the staged manifest leaves nothing stale, and every file it selects keeps its
-hash and name. It checks reader decisions, not a running app; the live test below does that.
+The checks compare the files and versions selected by the desktop readers and
+simulate a refresh after rollback. Run the following live checks separately.
 
 ## Before promoting
 
@@ -394,11 +371,11 @@ real 5.2.12 without promoting, seed its manifest cache and let the startup refre
    `[Binaries] Manifest fetch failed` (within 10 seconds of start). Logs:
    `~/Library/Logs/Bearly/main.log`, `%APPDATA%\Bearly\logs\main.log`.
 3. Turn the network back on and start a computer-use task. The log shows
-   `[Binaries] CUA Driver 0.34.1-bearly.3 ready at …`, downloaded from the staged release.
+   `[Binaries] CUA Driver 0.34.1-bearly.4 ready at …`, downloaded from the staged release.
 
 On Windows, use a desktop without the Program Files helper; otherwise it runs the 0.28.0 helper
 and never installs the managed driver. Because the staged release was never promoted, `latest`
-already serves `2026-09-21`: from step 3 on, the app is in the same state as a 5.2.12 whose feed
+already serves `2026-11-14-driver-3`: from step 3 on, the app is in the same state as a 5.2.12 whose feed
 was just rolled back.
 
 Where to read the driver: the `cua-driver` value in `managed-binaries/bin/.versions.json` under
@@ -408,8 +385,10 @@ Windows: `%APPDATA%\Bearly\managed-binaries\bin\cua-driver.exe`); and the runnin
 (Mac: `pgrep -fl 'cua-driver.*serve'`, Windows PowerShell:
 `Get-CimInstance Win32_Process -Filter "Name = 'cua-driver.exe'" | Select-Object ProcessId, ExecutablePath, CommandLine`).
 
-- [ ] The staged release's notes list every tool as unchanged from `2026-09-21` except
-      `computer-use-driver` and `computer-use-driver-uia`.
+- [ ] The staged release's notes list every tool as unchanged from `2026-11-14-driver-3` except
+      `computer-use-driver` and `computer-use-driver-uia`, plus uv and bun in the combined release.
+- [ ] For the combined release, run a small Python package through uv and a task with bun on both Mac and Windows.
+- [ ] Verify the Mac signature and notarization, and check that existing Accessibility and Screen Recording grants still work without prompting.
 - [ ] `node check-desktop-manifest.cjs` and `node check-desktop-rollback.cjs` pass on the staged
       release's own `manifest.json`.
 - [ ] Existing tools on the new driver: on 5.2.12 with the staged driver installed (steps above),
@@ -418,13 +397,13 @@ Windows: `%APPDATA%\Bearly\managed-binaries\bin\cua-driver.exe`); and the runnin
 - [ ] Recovery test, recorded on Mac and on Windows:
   - (a) With the staged driver installed and a computer-use task just run, network on: record the
         `.versions.json` value, `--version` and the running driver process. Run another
-        computer-use action and record them again. Expected: 0.34.1-bearly.3 throughout, the app
+        computer-use action and record them again. Expected: 0.34.1-bearly.4 throughout, the app
         keeps using it.
   - (b) Quit Bearly. Record whether a driver process is still running; if one is, record its
         path, then stop it. Start Bearly with network; the log shows
-        `[Binaries] Fetched manifest: 2026-09-21`. Run a computer-use task. Record the
-        `CUA Driver 0.28.2 ready` log line, `.versions.json`, `--version` and the running process.
-        Expected: back on 0.28.2, and whether the old driver process had to be stopped by hand.
+        `[Binaries] Fetched manifest: 2026-11-14-driver-3`. Run a computer-use task. Record the
+        `CUA Driver 0.34.1-bearly.3 ready` log line, `.versions.json`, `--version` and the running process.
+        Expected: back on 0.34.1-bearly.3, and whether the old driver process had to be stopped by hand.
 - [ ] At least one hour's notice to the release owner and product quality, with the exact rollback
       commands, and the statement that a user on a broken driver must restart the app.
 
