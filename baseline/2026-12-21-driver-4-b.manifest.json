@@ -1,0 +1,577 @@
+{
+  "release_tag": "2026-12-21-driver-4-b",
+  "download_base": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b",
+  "platform_map": {
+    "os": {
+      "darwin": "darwin",
+      "linux": "linux",
+      "win32": "windows"
+    },
+    "arch": {
+      "arm64": "aarch64",
+      "x64": "x86_64",
+      "ia32": "i686",
+      "x86": "i686"
+    }
+  },
+  "tools": [
+    {
+      "name": "rg",
+      "version": "15.2.0",
+      "assets": [
+        {
+          "name": "darwin-aarch64",
+          "os": "darwin",
+          "arch": "aarch64",
+          "variant": "",
+          "sha256": "af66d90758df062962c691a093521ed0555a547d094bf8670cc1cf82ea45e8c0",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/rg-darwin-aarch64"
+        },
+        {
+          "name": "linux-aarch64",
+          "os": "linux",
+          "arch": "aarch64",
+          "variant": "",
+          "sha256": "e36d0eb52e70696bdf1781392722e05a21bb91d3b7b762ef5ec20e5df2ec687b",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/rg-linux-aarch64"
+        },
+        {
+          "name": "darwin-x86_64",
+          "os": "darwin",
+          "arch": "x86_64",
+          "variant": "",
+          "sha256": "5ec1939546a2716890d3ec5c7d24e367c98091f0f72b3f0d9a84b62b14aac180",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/rg-darwin-x86_64"
+        },
+        {
+          "name": "windows-x86_64",
+          "os": "windows",
+          "arch": "x86_64",
+          "variant": "",
+          "sha256": "bc6593dc6d514770db406018424e71ce7ff18b93df64f272bda7d9be6b7da3b3",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/rg-windows-x86_64.exe"
+        },
+        {
+          "name": "windows-aarch64",
+          "os": "windows",
+          "arch": "aarch64",
+          "variant": "",
+          "sha256": "e70b6238e7f59cbba9830a4cee09055009b9adb0e7bfb123a78863ba41a99755",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/rg-windows-aarch64.exe"
+        },
+        {
+          "name": "linux-armv7-musl",
+          "os": "linux",
+          "arch": "armv7",
+          "variant": "musl",
+          "sha256": "962f1304afacf0c3d5cb8e91ce5ff4a61430a78f6edf02d3020c7e1743893a4f",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/rg-linux-armv7-musl"
+        },
+        {
+          "name": "linux-armv7",
+          "os": "linux",
+          "arch": "armv7",
+          "variant": "",
+          "sha256": "d7128f478fd65fa4c0afec04568047f4c7eb5643d5f288805bc49b46a3c87d9b",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/rg-linux-armv7"
+        },
+        {
+          "name": "linux-s390x",
+          "os": "linux",
+          "arch": "s390x",
+          "variant": "",
+          "sha256": "ab91af7f674fc03c69b0c79019acc7e61d5e1c490c332d1fe09d417cce40bc02",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/rg-linux-s390x"
+        },
+        {
+          "name": "windows-i686",
+          "os": "windows",
+          "arch": "i686",
+          "variant": "",
+          "sha256": "8d57ebfb8bad59b08057282f1b58dfc448e2a247e0572d42985071733ed4c7cd",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/rg-windows-i686.exe"
+        },
+        {
+          "name": "linux-x86_64-musl",
+          "os": "linux",
+          "arch": "x86_64",
+          "variant": "musl",
+          "sha256": "e62198eb19b136b88c330af83647b5a962cb99b6b1f066758568f12de1974849",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/rg-linux-x86_64-musl"
+        }
+      ]
+    },
+    {
+      "name": "bun",
+      "version": "1.4.5",
+      "assets": [
+        {
+          "name": "darwin-aarch64",
+          "os": "darwin",
+          "arch": "aarch64",
+          "variant": "",
+          "sha256": "cc1d868a631851f4ed10a126e7d16093e70709877fce6e2a5f110cfc62080b77",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/bun-darwin-aarch64"
+        },
+        {
+          "name": "darwin-x86_64",
+          "os": "darwin",
+          "arch": "x86_64",
+          "variant": "",
+          "sha256": "2d8dcc0b543097283de730d81f712358152a8cb18f0cb7a2569dd9e84c6fce10",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/bun-darwin-x86_64"
+        },
+        {
+          "name": "linux-aarch64-musl",
+          "os": "linux",
+          "arch": "aarch64",
+          "variant": "musl",
+          "sha256": "9c48986093073afec8b76a3e285303598dd2462f52748aecb65e4d94866e1ea3",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/bun-linux-aarch64-musl"
+        },
+        {
+          "name": "linux-aarch64",
+          "os": "linux",
+          "arch": "aarch64",
+          "variant": "",
+          "sha256": "04778f1f42399a69d086853e9c7af4acf574b2f21a43d0dc673853d8b84a2923",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/bun-linux-aarch64"
+        },
+        {
+          "name": "linux-x86_64-musl",
+          "os": "linux",
+          "arch": "x86_64",
+          "variant": "musl",
+          "sha256": "cf5d285ddbe256785a5121a3c113191a6b577504976374c7cfd5aedca609b720",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/bun-linux-x86_64-musl"
+        },
+        {
+          "name": "linux-x86_64",
+          "os": "linux",
+          "arch": "x86_64",
+          "variant": "",
+          "sha256": "f05d28a3862f4b84395c7fa32480b835dd47482e80b7e7a49a115227f0c06083",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/bun-linux-x86_64"
+        },
+        {
+          "name": "windows-x86_64",
+          "os": "windows",
+          "arch": "x86_64",
+          "variant": "",
+          "sha256": "3d13250d07bd8efefb9ea36b5e6da8fb92db6be347759273b7c5fa6796196413",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/bun-windows-x86_64.exe"
+        }
+      ]
+    },
+    {
+      "name": "uv",
+      "version": "0.13.15",
+      "assets": [
+        {
+          "name": "darwin-aarch64",
+          "os": "darwin",
+          "arch": "aarch64",
+          "variant": "",
+          "sha256": "1d63c1164d6422250eb7b4c408b06158f88ba922d974627425f079076465b7ae",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/uv-darwin-aarch64"
+        },
+        {
+          "name": "windows-aarch64",
+          "os": "windows",
+          "arch": "aarch64",
+          "variant": "",
+          "sha256": "2568aabf096ecd56775aae4274a554badd45db0d57d909af2c0214bde06d8233",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/uv-windows-aarch64.exe"
+        },
+        {
+          "name": "linux-aarch64",
+          "os": "linux",
+          "arch": "aarch64",
+          "variant": "",
+          "sha256": "f42a13c183802fdcafae6c972b9c0ed23a62a198c6421b9235561c8c732a5d11",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/uv-linux-aarch64"
+        },
+        {
+          "name": "linux-aarch64-musl",
+          "os": "linux",
+          "arch": "aarch64",
+          "variant": "musl",
+          "sha256": "a4c4f6c41e233c74432c56cb0cdf178c0702d723fc208d7164ee1df14fef63a7",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/uv-linux-aarch64-musl"
+        },
+        {
+          "name": "linux-arm-musl",
+          "os": "linux",
+          "arch": "arm",
+          "variant": "musl",
+          "sha256": "957cb8aec4249c757301d6ee007f97541ca9e17ab38be448b3def2db0f1e7d5c",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/uv-linux-arm-musl"
+        },
+        {
+          "name": "linux-armv7",
+          "os": "linux",
+          "arch": "armv7",
+          "variant": "",
+          "sha256": "67504e2ec3fce50fb37137527a443337fe6f5fc3c33a9ee2918f9fdfd0ddf3b5",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/uv-linux-armv7"
+        },
+        {
+          "name": "linux-armv7-musl",
+          "os": "linux",
+          "arch": "armv7",
+          "variant": "musl",
+          "sha256": "b461c17330d8ccb03422d471f8946342dc1931ceae38ea156dda465b4deccc66",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/uv-linux-armv7-musl"
+        },
+        {
+          "name": "windows-i686",
+          "os": "windows",
+          "arch": "i686",
+          "variant": "",
+          "sha256": "fd8c116328dc3d0c4eb02cb98e1e5e1256d5088bb6b4108060bfd4a30dc62739",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/uv-windows-i686.exe"
+        },
+        {
+          "name": "linux-i686",
+          "os": "linux",
+          "arch": "i686",
+          "variant": "",
+          "sha256": "1f23793f435686cac88786acca3c26a92c80c769f03f20b335330bc13d7b7688",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/uv-linux-i686"
+        },
+        {
+          "name": "linux-i686-musl",
+          "os": "linux",
+          "arch": "i686",
+          "variant": "musl",
+          "sha256": "7ebce891ea6626445da25a9ba27d59330084513537a8a6c314c09f9cbaf1dc23",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/uv-linux-i686-musl"
+        },
+        {
+          "name": "linux-ppc64le",
+          "os": "linux",
+          "arch": "ppc64le",
+          "variant": "",
+          "sha256": "b37a88cd678bf74af7a4930aa66c972b868cb6d508e20e80e8d3a685adf32c13",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/uv-linux-ppc64le"
+        },
+        {
+          "name": "linux-riscv64",
+          "os": "linux",
+          "arch": "riscv64",
+          "variant": "",
+          "sha256": "56cd68a760b61222a6730c63e8c87a2aa5b4db51b0fcd94cd58ec88cd638e97f",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/uv-linux-riscv64"
+        },
+        {
+          "name": "linux-s390x",
+          "os": "linux",
+          "arch": "s390x",
+          "variant": "",
+          "sha256": "915d478ce8e3448065c59b297311cf9c2d0614ed4cb1ed360c91bec5a8d36347",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/uv-linux-s390x"
+        },
+        {
+          "name": "darwin-x86_64",
+          "os": "darwin",
+          "arch": "x86_64",
+          "variant": "",
+          "sha256": "79c8fc4669014eff2eecec42980d6c3e4ea5cb9b91ef34e8d418811b27b1a198",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/uv-darwin-x86_64"
+        },
+        {
+          "name": "windows-x86_64",
+          "os": "windows",
+          "arch": "x86_64",
+          "variant": "",
+          "sha256": "c5d9994597593df808f1b649a2c60afd7175e5a5477bc808e2d2f0c7304f8629",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/uv-windows-x86_64.exe"
+        },
+        {
+          "name": "linux-x86_64",
+          "os": "linux",
+          "arch": "x86_64",
+          "variant": "",
+          "sha256": "47c768c92ed361f861eb2dad29f78737499b32cb5c4580cbac094fcba02d68b4",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/uv-linux-x86_64"
+        },
+        {
+          "name": "linux-x86_64-musl",
+          "os": "linux",
+          "arch": "x86_64",
+          "variant": "musl",
+          "sha256": "be196a44ad79ce40a1a83441a55f1469c0d988de81ee4a723a1b5feecb78d711",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/uv-linux-x86_64-musl"
+        }
+      ]
+    },
+    {
+      "name": "yt-dlp",
+      "version": "2026.08.19",
+      "assets": [
+        {
+          "name": "linux-x86_64",
+          "os": "linux",
+          "arch": "x86_64",
+          "variant": "",
+          "sha256": "58162f9bfdc27458ea47bfcb311cf47028f17d8154a8bf7d689861d46399230a",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/yt-dlp-linux-x86_64"
+        },
+        {
+          "name": "linux-aarch64",
+          "os": "linux",
+          "arch": "aarch64",
+          "variant": "",
+          "sha256": "b16e4dab368a816cd05d477d698a605a6ae87ccee1c8ffd38fa21d7254141fcc",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/yt-dlp-linux-aarch64"
+        },
+        {
+          "name": "linux-armv7",
+          "os": "linux",
+          "arch": "armv7",
+          "variant": "",
+          "sha256": "5257856e3f729e876e965734ecbe59ac3623ada3abdaa739499ad17640ffda80",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/yt-dlp-linux-armv7"
+        },
+        {
+          "name": "linux-x86_64-musl",
+          "os": "linux",
+          "arch": "x86_64",
+          "variant": "musl",
+          "sha256": "f3dec9cfeaf304cec98290fe41c6ad465d4b747d302473559643e7af24929722",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/yt-dlp-linux-x86_64-musl"
+        },
+        {
+          "name": "linux-aarch64-musl",
+          "os": "linux",
+          "arch": "aarch64",
+          "variant": "musl",
+          "sha256": "17b164c4d258be92bb1ad146cb7c336b783aedb380814aabbcb7d52937f77e57",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/yt-dlp-linux-aarch64-musl"
+        },
+        {
+          "name": "darwin-universal",
+          "os": "darwin",
+          "arch": "universal",
+          "variant": "",
+          "sha256": "a42553cf06aeffac733085a32efbd5d9cd19e97dde3e0ee1bfe442b1c341a16a",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/yt-dlp-darwin-universal"
+        },
+        {
+          "name": "windows-x86_64",
+          "os": "windows",
+          "arch": "x86_64",
+          "variant": "",
+          "sha256": "96364f685afa51cd253b2d401db3b023894bae1febdd3757680bcea9a5bd3386",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/yt-dlp-windows-x86_64.exe"
+        },
+        {
+          "name": "windows-aarch64",
+          "os": "windows",
+          "arch": "aarch64",
+          "variant": "",
+          "sha256": "d5c9cedf186b572bdf34a9c8dc3461cf8fbda82c013e148c95504575fe82ae72",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/yt-dlp-windows-aarch64.exe"
+        },
+        {
+          "name": "windows-i686",
+          "os": "windows",
+          "arch": "i686",
+          "variant": "",
+          "sha256": "3922894986abf1224c0a4b7916e485e03277fb509b5c3e67f15054a140ef1b26",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/yt-dlp-windows-i686.exe"
+        }
+      ]
+    },
+    {
+      "name": "ffmpeg",
+      "version": "9.0",
+      "assets": [
+        {
+          "name": "linux-x86_64-gpl",
+          "os": "linux",
+          "arch": "x86_64",
+          "variant": "gpl",
+          "sha256": "34336eeef07ca088a34cbbe598eefe0001602afcef6be6bd63992c5f7e198c96",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/ffmpeg-linux-x86_64-gpl"
+        },
+        {
+          "name": "linux-aarch64-gpl",
+          "os": "linux",
+          "arch": "aarch64",
+          "variant": "gpl",
+          "sha256": "54d5bb6430e76adc0d9eabf433fdfc2127ab1d879e7724fdfdaebde5ac5e0407",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/ffmpeg-linux-aarch64-gpl"
+        },
+        {
+          "name": "windows-x86_64-gpl",
+          "os": "windows",
+          "arch": "x86_64",
+          "variant": "gpl",
+          "sha256": "5003a86074b858b57713a63e2c579eea5a89882b6b06517c825068b17db50719",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/ffmpeg-windows-x86_64-gpl.exe"
+        },
+        {
+          "name": "windows-aarch64-gpl",
+          "os": "windows",
+          "arch": "aarch64",
+          "variant": "gpl",
+          "sha256": "d284e73b134e3402e1b3ca87246a0b6892ef736c9cbf665505edd3ddd942933d",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/ffmpeg-windows-aarch64-gpl.exe"
+        },
+        {
+          "name": "darwin-x86_64-gpl",
+          "os": "darwin",
+          "arch": "x86_64",
+          "variant": "gpl",
+          "sha256": "d40eaf533b1385e9a676f342953863ea41a001817135f49584c1c2a90025f1e7",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/ffmpeg-darwin-x86_64-gpl"
+        },
+        {
+          "name": "darwin-aarch64-gpl",
+          "os": "darwin",
+          "arch": "aarch64",
+          "variant": "gpl",
+          "sha256": "17707e1adc76fe9fe48961d65597d7e2465f4193d274f2992400541c8b253b1b",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/ffmpeg-darwin-aarch64-gpl"
+        }
+      ]
+    },
+    {
+      "name": "cua-driver",
+      "version": "0.28.2",
+      "assets": [
+        {
+          "name": "darwin-universal",
+          "os": "darwin",
+          "arch": "universal",
+          "variant": "",
+          "sha256": "2b0987aad72304bb41570201e4ec11e493ee8a086dc3c36a01f1c6ee25174a44",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/cua-driver-darwin-universal.tar.gz"
+        },
+        {
+          "name": "linux-x86_64",
+          "os": "linux",
+          "arch": "x86_64",
+          "variant": "",
+          "sha256": "3739101d072bdfdd83b7e70b3a16d9271f6eb124e7c5e69b3406f20f0910a4ca",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/cua-driver-linux-x86_64"
+        },
+        {
+          "name": "linux-aarch64",
+          "os": "linux",
+          "arch": "aarch64",
+          "variant": "",
+          "sha256": "7bf81867627620c72a01a6bb514cc5af650a33a94cf5122b270aa09d07ce4161",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/cua-driver-linux-aarch64"
+        },
+        {
+          "name": "windows-x86_64",
+          "os": "windows",
+          "arch": "x86_64",
+          "variant": "",
+          "sha256": "b88a09b31c89aee67719b77398e1d20ba1344f9ba0e4bdf7ef966aeb2b4895c1",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/cua-driver-windows-x86_64.exe"
+        },
+        {
+          "name": "windows-aarch64",
+          "os": "windows",
+          "arch": "aarch64",
+          "variant": "",
+          "sha256": "c8661ce568edec00696c70043aa1e7e42b44c88ba3364369a39a64ba3eb55afd",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/cua-driver-windows-aarch64.exe"
+        }
+      ]
+    },
+    {
+      "name": "cua-driver-uia",
+      "version": "0.28.2",
+      "assets": [
+        {
+          "name": "windows-x86_64",
+          "os": "windows",
+          "arch": "x86_64",
+          "variant": "",
+          "sha256": "d6bef98738adacad8ed98a7e0ce8c3557f870dda4c035b955b005d28cb309b92",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/cua-driver-uia-windows-x86_64.exe"
+        },
+        {
+          "name": "windows-aarch64",
+          "os": "windows",
+          "arch": "aarch64",
+          "variant": "",
+          "sha256": "b59358f0ddd8bdeecf53011aae40087eb1a1685f6cab34ac65b0a4def35c5bce",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/cua-driver-uia-windows-aarch64.exe"
+        }
+      ]
+    },
+    {
+      "name": "computer-use-driver",
+      "version": "0.34.1-bearly.4",
+      "assets": [
+        {
+          "name": "darwin-universal",
+          "os": "darwin",
+          "arch": "universal",
+          "variant": "",
+          "sha256": "ef73300a94ddb22d7c8ee4bf6c1068a66c2adf2cb5d46cbd54c137346c4a3dc4",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/computer-use-driver-darwin-universal.tar.gz"
+        },
+        {
+          "name": "linux-x86_64",
+          "os": "linux",
+          "arch": "x86_64",
+          "variant": "",
+          "sha256": "5e696e087e2eaced50a4b03a9e5d9d1e3cacbb044e8df96cf469950e93e6c8c6",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/computer-use-driver-linux-x86_64"
+        },
+        {
+          "name": "linux-aarch64",
+          "os": "linux",
+          "arch": "aarch64",
+          "variant": "",
+          "sha256": "a8018571f84a32a6c0f1fe94f40fe241892b0496d3a408651387df9923d008f2",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/computer-use-driver-linux-aarch64"
+        },
+        {
+          "name": "windows-x86_64",
+          "os": "windows",
+          "arch": "x86_64",
+          "variant": "",
+          "sha256": "572083d5f4d482896665655f6b29106cf312d958b54462edc9d090f308fbb29f",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/computer-use-driver-windows-x86_64.exe"
+        },
+        {
+          "name": "windows-aarch64",
+          "os": "windows",
+          "arch": "aarch64",
+          "variant": "",
+          "sha256": "a8e8a5f8875286c0cead6ffe90ad6c8e6d14ceb9214921c6b7fa82531c73a3fa",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/computer-use-driver-windows-aarch64.exe"
+        }
+      ]
+    },
+    {
+      "name": "computer-use-driver-uia",
+      "version": "0.34.1-bearly.4",
+      "assets": [
+        {
+          "name": "windows-x86_64",
+          "os": "windows",
+          "arch": "x86_64",
+          "variant": "",
+          "sha256": "ec4f604356b7f48460658cd1797c34a1c7f4220e98a6af94436bff7d16f5d452",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/computer-use-driver-uia-windows-x86_64.exe"
+        },
+        {
+          "name": "windows-aarch64",
+          "os": "windows",
+          "arch": "aarch64",
+          "variant": "",
+          "sha256": "a812f570d9e9e8fc5dc3b564a27450af58abcccec82a0d9345cba7607753d753",
+          "url": "https://github.com/bearlyai/crossbins/releases/download/2026-12-21-driver-4-b/computer-use-driver-uia-windows-aarch64.exe"
+        }
+      ]
+    }
+  ]
+}
