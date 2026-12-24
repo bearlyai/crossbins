@@ -69,6 +69,18 @@ class LegacyFeed(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.validate()
 
+    def test_missing_or_corrupt_legacy_output_names_file_and_source(self):
+        entry = next(t for t in self.lock['tools'] if t['name'] == 'cua-driver')
+        asset = entry['assets'][0]
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory)
+            for problem in ('missing', 'differs'):
+                with self.assertRaisesRegex(ValueError, problem) as error:
+                    guard['validate_outputs'](output, {'cua-driver': entry})
+                self.assertIn(asset['normalized'], str(error.exception))
+                self.assertIn(asset['download_url'], str(error.exception))
+                (output / asset['normalized']).write_bytes(b'broken')
+
     def test_reject_wrong_lock(self):
         tool = next(t for t in self.lock['tools'] if t['name'] == 'cua-driver')
         next(a for a in tool['assets'] if a['os'] == 'windows')['normalized'] = 'unexpected.exe'

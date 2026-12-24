@@ -189,12 +189,13 @@ def validate_lock(config, lock, frozen, baselines):
 def validate_outputs(output, frozen):
     for entry in frozen.values():
         for asset in entry['assets']:
+            source = entry.get('frozen_release') or asset['download_url']
             for filename in (asset['normalized'], asset['frozen_alias']):
                 path = output / filename
                 if not path.is_file():
-                    raise ValueError(f'{filename} from {entry["frozen_release"]} is missing from output')
+                    raise ValueError(f'{filename} from {source} is missing from output')
                 if digest(path) != asset['sha256']:
-                    raise ValueError(f'{filename} differs from the bytes in {entry["frozen_release"]}')
+                    raise ValueError(f'{filename} differs from the bytes in {source}')
 
 
 def validate_manifest(manifest, config, baselines):
