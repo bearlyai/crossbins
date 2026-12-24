@@ -11,6 +11,7 @@ import copy
 import hashlib
 import json
 import os
+import shutil
 import time
 import urllib.request
 from pathlib import Path
@@ -22,11 +23,17 @@ CROSSBINS = 'https://github.com/bearlyai/crossbins'
 PRODUCTION_BASELINE = '2026-11-14-driver-3'
 FROZEN_SOURCE = '2026-09-21'
 # Accepting a release as a frozen source is a reviewed change: pin its manifest file here.
+LEGACY_BASE = '2026-12-21-driver-4-b'
+LEGACY_TAG = '2027-01-05-legacy-1'
+SIGNED_MAC = '09e82ef40856d312c9e1c6cd0530ec27cb89d332c4078b439c1b9f0fb8d3c0af'
+SIGNED_FILE = 'signed-0.28.2-bearly.1.tar.gz'
+SIGNED_SOURCE = f'{CROSSBINS}/actions/runs/51594815722/artifacts/17771452354'
 BASELINE_SHA256 = {
+    LEGACY_BASE: '80579ef9a142463cd4e798aeb6729daa6d11dc7e4b77aba492e592d367bb3710',
     PRODUCTION_BASELINE: 'b6677082c1c18234ba48201cedd45afce583e01bb89685c4eac36ba9858feb8c',
     '2026-09-21': '7f01948cb77b36bfce9a6da3a284f53aeca9eead065b1153ff82df69b9adb3de',
 }
-# Desktop 5.2.3 to 5.2.11 read only these entries, so they stay on the production baseline.
+# Ordinary releases keep the old channels frozen. The single legacy rollout below pins every file.
 LEGACY_CHANNELS = {
     'cua-driver': ('trycua/cua', 'cua-driver-rs-v0.28.2'),
     'cua-driver-uia': ('trycua/cua', 'cua-driver-rs-v0.28.2'),
@@ -220,9 +227,62 @@ def validate_manifest(manifest, config, baselines):
                 raise ValueError(f"{tool['name']} manifest version differs from its pin")
 
 
+def legacy_release():
+    """Pin all outputs to driver-4-b except its legacy Mac package."""
+    manifest = load_baseline(LEGACY_BASE)
+    manifest['release_tag'] = LEGACY_TAG
+    manifest['download_base'] = f'{CROSSBINS}/releases/download/{LEGACY_TAG}'
+    lock = {'release_tag': LEGACY_TAG, 'tools': []}
+    for tool in manifest['tools']:
+        name = tool['name']
+        entry = frozen_lock_entry({'name': name, 'frozen_release': LEGACY_BASE}, tool)
+        if name == 'cua-driver':
+            # Desktop keeps one version per tool. Windows and Linux reinstall the same bytes.
+            tool['version'] = entry['version'] = '0.28.2-bearly.1'
+            entry.pop('frozen_release')
+            entry['tag'] = LEGACY_TAG
+            for item in entry['assets']:
+                item['normalized'] = f"{name}-{entry['version']}-{item['frozen_alias'][len(name) + 1:]}"
+                if item['os'] == 'darwin':
+                    item.update(upstream=SIGNED_FILE, download_url=SIGNED_SOURCE,
+                                source_sha256=SIGNED_MAC, sha256=SIGNED_MAC)
+        for asset, item in zip(tool['assets'], entry['assets']):
+            asset['url'] = f"{manifest['download_base']}/{item['frozen_alias']}"
+            asset['sha256'] = item['sha256']
+        lock['tools'].append(entry)
+    return lock, manifest
+
+
+def stage_legacy(signed, output):
+    if digest(signed) != SIGNED_MAC:
+        raise ValueError('legacy Mac archive differs from the approved signing run')
+    lock, _ = legacy_release()
+    output.mkdir(parents=True, exist_ok=False)
+    for tool in lock['tools']:
+        for asset in tool['assets']:
+            path = output / asset['normalized']
+            if asset['download_url'] == SIGNED_SOURCE:
+                shutil.copyfile(signed, path)
+            else:
+                fetch(asset['download_url'], path)
+            if digest(path) != asset['sha256']:
+                raise ValueError(f'{path.name} differs from its pin')
+            shutil.copyfile(path, output / asset['frozen_alias'])
+    return lock
+
+
 def validate(config, lock=None, output=None, manifest=None, baselines=None):
     baselines = baselines_for(config) if baselines is None else baselines
     validate_config(config, baselines)
+    if any(obj is not None and obj.get('release_tag') == LEGACY_TAG for obj in (lock, manifest)):
+        expected, feed = legacy_release()
+        if lock is not None and lock != expected:
+            raise ValueError('legacy release lock differs from reviewed inputs')
+        if manifest is not None and manifest != feed:
+            raise ValueError('legacy release manifest differs from reviewed inputs')
+        if output is not None:
+            validate_outputs(output, {t['name']: t for t in expected['tools']})
+        return
     frozen = frozen_entries(config, baselines)
     if lock is not None:
         validate_lock(config, lock, frozen, baselines)
@@ -290,9 +350,14 @@ if __name__ == '__main__':
     parser.add_argument('--manifest', action='store_true', help='check output/manifest.json')
     parser.add_argument('--stage', metavar='TOOL', help='copy a frozen tool from its release into output/')
     parser.add_argument('--frozen-files', action='store_true', help='list every frozen file name')
+    parser.add_argument('--stage-legacy', type=Path, metavar='SIGNED_ARCHIVE')
     args = parser.parse_args()
     config = json.loads((ROOT / 'binaries.json').read_text())
-    if args.stage:
+    if args.stage_legacy:
+        lock = stage_legacy(args.stage_legacy, ROOT / 'output')
+        validate(config, lock=lock, output=ROOT / 'output')
+        (ROOT / 'binaries.lock.json').write_text(json.dumps(lock, indent=2) + '\n')
+    elif args.stage:
         print(json.dumps(stage(config, args.stage, ROOT / 'output')))
     elif args.frozen_files:
         print('\n'.join(frozen_filenames(config)))

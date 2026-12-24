@@ -21,7 +21,54 @@ permissions:
   issues: write
 
 jobs:
+  # Run only on the reviewed release tag. Every binary is already signed where required.
+  stage-legacy:
+    if: inputs.release_tag == '2027-01-05-legacy-1' && github.ref == 'refs/tags/2027-01-05-legacy-1' && !inputs.promote
+    runs-on: macos-15
+    environment: signing
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check the release guard
+        run: |
+          python3 test-validate-release.py
+          mv output "$RUNNER_TEMP/original-driver-test"
+          python3 test-legacy-feed.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: legacy-signed
+          run-id: 51594815722
+          github-token: ${{ github.token }}
+          path: signed
+      - name: Assemble and verify the pinned files
+        run: |
+          python3 validate-release.py --stage-legacy signed/signed-0.28.2-bearly.1.tar.gz
+          python3 generate-manifest.py
+          python3 validate-release.py --lock --outputs --manifest
+      - uses: actions/upload-artifact@v4
+        with:
+          name: legacy-feed-inputs
+          path: |
+            binaries.lock.json
+            output/manifest.json
+          if-no-files-found: error
+      - name: Stage without changing the desktop feed
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PROMOTE_LATEST: 'false'
+          APPLE_TEAM_ID: NK6K4BACCF
+        run: |
+          test "$(gh api repos/bearlyai/crossbins/git/ref/tags/2027-01-05-legacy-1 --jq .object.sha)" = "$GITHUB_SHA"
+          test "$(gh api repos/bearlyai/crossbins/releases/latest --jq .tag_name)" = 2026-12-21-driver-4-b
+          curl --proto '=https' -fsSL https://github.com/bearlyai/crossbins/releases/latest/download/manifest.json | cmp baseline/2026-12-21-driver-4-b.manifest.json -
+          ./publish.sh
+
   prepare:
+    if: ${{ inputs.release_tag != '2027-01-05-legacy-1' && github.ref != 'refs/tags/2027-01-05-legacy-1' }}
     runs-on: ubuntu-latest
     environment: signing
     steps:
