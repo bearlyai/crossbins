@@ -158,6 +158,12 @@ sign_archive() {
 require_macos
 install_certificate
 
+if [[ "${1:-}" == legacy ]]; then
+  sign_binary "$2/Contents/MacOS/cua-cursor-theme"
+  sign_and_notarize_app "$2"
+  exit 0
+fi
+
 # Frozen tools keep the signed bytes of their crossbins release: never re-sign them, and
 # fail if signing changed any of them.
 frozen_list="$(mktemp)"

@@ -21,7 +21,53 @@ permissions:
   issues: write
 
 jobs:
+  # Sign a review artifact only. No write token or path to a release in this mode.
+  legacy-build:
+    if: inputs.release_tag == 'legacy-0.28.2-bearly.1' && !inputs.promote
+    runs-on: macos-15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: ./legacy/build.sh && ./legacy/check.sh legacy/cua-cursor-theme
+      - uses: actions/upload-artifact@v4
+        with:
+          name: legacy-theme
+          path: legacy/cua-cursor-theme
+          if-no-files-found: error
+
+  legacy-sign:
+    needs: legacy-build
+    runs-on: macos-15
+    environment: signing
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: legacy-theme
+          path: legacy
+      - run: ./legacy/package.sh signed
+        env:
+          APPLEID: ${{ secrets.ELECTRON_PUBLISH_APPLE_ID }}
+          APPLEIDPASSWORD: ${{ secrets.ELECTRON_PUBLISH_APPLEID_KEY }}
+          APPLE_TEAM_ID: ${{ secrets.ELECTRON_APPLE_TEAM_ID }}
+          CSC_LINK: ${{ secrets.ELECTRON_PUBLISH_CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.ELECTRON_PUBLISH_CSC_KEY_PASSWORD }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: legacy-signed
+          path: legacy/signed-0.28.2-bearly.1.tar.gz
+          if-no-files-found: error
+
   prepare:
+    if: inputs.release_tag != 'legacy-0.28.2-bearly.1'
     runs-on: ubuntu-latest
     environment: signing
     steps:
